@@ -262,13 +262,64 @@ img {
   }
 }
 
-.intro {
+/* Les accroches occupent toutes la même case : la hauteur est celle de la plus longue, rien ne bouge au changement. */
+.accroches {
+  display: grid;
   max-width: 32rem;
+}
+.accroche {
+  grid-area: 1 / 1;
   margin: 0;
   font-size: var(--step-1);
   line-height: 1.45;
   color: var(--muted);
   text-wrap: pretty;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.6rem);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 450ms var(--ease-out),
+    visibility 0s linear 450ms;
+}
+.accroche.is-current {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 150ms, 150ms, 0s;
+}
+
+/* Sélecteur de langue, en haut à droite. */
+.langues {
+  position: absolute;
+  top: clamp(1rem, 3vh, 1.75rem);
+  right: var(--gutter);
+  z-index: 5;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: oklch(from var(--bg) l c h / 0.55);
+  backdrop-filter: blur(8px);
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+.langues a {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    background-color 200ms,
+    color 200ms;
+}
+.langues a:hover {
+  color: var(--ink);
+}
+.langues a[aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .raccourcis {
@@ -355,8 +406,13 @@ img {
   :root,
   .pile__carte,
   .slot,
-  .raccourci {
+  .raccourci,
+  .accroche,
+  .accroche.is-current {
     transition: none;
+  }
+  .accroche {
+    transform: none;
   }
 }
 

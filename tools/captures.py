@@ -30,16 +30,18 @@ def capturer(url: str, sortie: Path, hauteur: int = 900) -> None:
 
 
 def apercu() -> None:
-    with tempfile.TemporaryDirectory() as dossier:
-        png = Path(dossier) / 'og.png'
-        # Budget court : le titre a fini son entrée mais n'a pas encore changé de site.
-        subprocess.run(
-            [NAVIGATEUR, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-dark-mode',
-             '--virtual-time-budget=2500', '--window-size=1200,630', '--force-device-scale-factor=1',
-             f'--screenshot={png}', 'http://localhost:4321/'],
-            check=True, capture_output=True)
-        Image.open(png).convert('RGB').save(RACINE / 'public' / 'og.jpg', quality=86, optimize=True, progressive=True)
-    print('aperçu : public/og.jpg')
+    # Une image par langue : public/og.jpg (français, /) et public/og-en.jpg (anglais, /en/).
+    for chemin, fichier in (('/', 'og.jpg'), ('/en/', 'og-en.jpg')):
+        with tempfile.TemporaryDirectory() as dossier:
+            png = Path(dossier) / 'og.png'
+            # Budget court : le titre a fini son entrée mais n'a pas encore changé de site.
+            subprocess.run(
+                [NAVIGATEUR, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-dark-mode',
+                 '--virtual-time-budget=2500', '--window-size=1200,630', '--force-device-scale-factor=1',
+                 f'--screenshot={png}', f'http://localhost:4321{chemin}'],
+                check=True, capture_output=True)
+            Image.open(png).convert('RGB').save(RACINE / 'public' / fichier, quality=86, optimize=True, progressive=True)
+        print('aperçu : public/' + fichier)
 
 
 def main() -> None:

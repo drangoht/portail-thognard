@@ -13,6 +13,9 @@ Page d'accueil de https://thognard.net, qui regroupe les sites publics hébergé
   sur les navigateurs qui ne les gèrent pas. Tout est coupé avec `prefers-reduced-motion`.
 - **Sécurité** : aucun script ni style en ligne, CSP `default-src 'self'`.
 - Thème clair ou sombre selon le système ; contrastes au niveau AA dans les deux.
+- **Langues** : français à la racine, anglais sous `/en/` (même composant `src/components/Portail.astro`, textes de
+  l'interface dans `src/i18n.ts`, textes des sites dans `sites.ts`), liens `hreflang` et sélecteur de langue.
+  L'accroche sous le titre change avec le site affiché.
 
 ## Ajouter ou retirer un site
 
@@ -23,7 +26,7 @@ Modifier `src/data/sites.ts` (texte, teinte, capture), refaire les visuels si be
 ```sh
 py -3.13 tools/captures.py            # captures des sites et jaquettes des jeux
 npm run build && npm run preview      # puis, dans un autre terminal :
-py -3.13 tools/captures.py --apercu   # image d'aperçu public/og.jpg
+py -3.13 tools/captures.py --apercu   # images d'aperçu public/og.jpg (fr) et og-en.jpg (en)
 ```
 
 ## Développer

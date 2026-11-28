@@ -1,5 +1,5 @@
 // Ce qui bouge sur la page :
-// - le sous-domaine du titre défile entre les sites, la pile de captures et la teinte de la page le suivent ;
+// - le sous-domaine du titre défile entre les sites ; l'accroche, la pile de captures et la teinte le suivent ;
 // - survoler ou sélectionner un raccourci affiche ce site-là ;
 // - plus bas, la teinte de la page prend celle de la vitrine qu'on est en train de lire.
 // Sans JavaScript : le premier site au titre, la pile dans l'ordre, la teinte du premier site.
@@ -14,6 +14,7 @@ export function demarrer(): void {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const cartes = Array.from(document.querySelectorAll<HTMLElement>('[data-pile] > *'));
   const pilotes = Array.from(document.querySelectorAll<HTMLElement>('[data-pilote]'));
+  const accroches = Array.from(document.querySelectorAll<HTMLElement>('[data-accroches] > *'));
   const vitrines = Array.from(document.querySelectorAll<HTMLElement>('[data-vitrine]'));
   if (!slot || !text || !hero || pilotes.length === 0) return;
 
@@ -54,6 +55,7 @@ export function demarrer(): void {
     index = next;
     const name = names[next];
     pilotes.forEach((p, i) => p.classList.toggle('is-current', i === next));
+    accroches.forEach((a, i) => a.classList.toggle('is-current', i === next));
     placerPile();
     if (heroVisible) setHue(hues[next]);
     window.clearTimeout(pending);
