@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import { sites, urlOf } from '../data/sites';
+
+const title = 'thognard.net';
+const description =
+  "Les sites publics de thognard.net : schémas d'architecture animés, code, jeux et algorithmes.";
+const first = sites[0];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e8ecf1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f151e" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={Astro.site} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:locale" content="fr_FR" />
+  </head>
+  <body>
+    <a class="skip" href="#sites">Aller à la liste des sites</a>
+
+    <header class="hero">
+      <h1 class="domain">
+        <span class="visually-hidden">thognard.net, les sites publics</span>
+        <span class="domain__line" aria-hidden="true">
+          <span class="slot" data-slot>
+            <span class="slot__text" data-slot-text>{first.subdomain}</span>
+          </span><span class="domain__root">.thognard.net</span>
+        </span>
+      </h1>
+      <p class="intro">
+        Les sites que j'héberge sur ce serveur&nbsp;: schémas d'architecture, code, jeux et algorithmes.
+        Tous ouverts, sans compte à créer.
+      </p>
+    </header>
+
+    <main id="sites" tabindex="-1">
+      <h2 class="visually-hidden">Les sites</h2>
+      <ul class="sites" data-sites>
+        {
+          sites.map((site) => (
+            <li class="site" data-subdomain={site.subdomain}>
+              <a class="site__link" href={urlOf(site)}>
+                <span class="site__title">
+                  <span class="site__name">{site.name}</span>
+                  <span class="site__host">{site.subdomain}.thognard.net</span>
+                </span>
+                <span class="site__desc">{site.description}</span>
+                <span class="site__meta">
+                  <span class="site__kind">{site.kind}</span>
+                  <span class="site__lang">{site.languages}</span>
+                </span>
+              </a>
+              {site.extra && (
+                <a class="site__extra" href={site.extra.href}>
+                  {site.extra.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+
+    <footer class="footer">
+      <p>Les projets et leur code&nbsp;: <a href="https://github.com/drangoht">github.com/drangoht</a></p>
+    </footer>
+
+    <script>
+      import { startSlot } from '../scripts/slot';
+      startSlot();
+    </script>
+  </body>
+</html>

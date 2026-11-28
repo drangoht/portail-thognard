@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #e8ecf1; } path { fill: #152030; } .bar { fill: #2b40c4; }
+    @media (prefers-color-scheme: dark) { rect { fill: #0f151e; } path { fill: #e3e8ef; } .bar { fill: #9aa9ff; } }
+  </style>
+  <rect width="32" height="32" rx="7"/>
+  <path d="M9 7h14v4h-5v12h-4V11H9z"/>
+  <path class="bar" d="M8 25h16v2.5H8z"/>
+</svg>
