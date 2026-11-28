@@ -1,0 +1,64 @@
+"""Refait les visuels du portail.
+
+  py -3.13 tools/captures.py          captures des sites (src/assets/captures) et jaquettes (src/assets/jeux)
+  py -3.13 tools/captures.py --apercu image d'aperçu public/og.jpg (1200 × 630, thème sombre), à partir du site
+                                      servi en local sur http://localhost:4321 (npm run build puis npm run preview)
+
+Il faut Microsoft Edge (ou Chrome : variable NAVIGATEUR) et Pillow. Les captures se font en 1440 × 900, densité 2.
+Les jaquettes sont découpées dans la page des jeux : si sa mise en page change, ajuster JAQUETTES.
+"""
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import Image
+
+RACINE = Path(__file__).resolve().parent.parent
+NAVIGATEUR = os.environ.get('NAVIGATEUR', r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
+SITES = ['architectures', 'drangit', 'drangohtsgames', 'huffmanweb']
+# (nom du fichier, x à gauche en px CSS) ; toutes les jaquettes : y = 869, 261 × 207 px CSS.
+JAQUETTES = [('glassbloom', 165), ('snake-snack', 447), ('smily-volley', 730), ('money-survivor', 1013)]
+
+
+def capturer(url: str, sortie: Path, hauteur: int = 900) -> None:
+    subprocess.run(
+        [NAVIGATEUR, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=10000',
+         f'--window-size=1440,{hauteur}', '--force-device-scale-factor=2', f'--screenshot={sortie}', url],
+        check=True, capture_output=True)
+
+
+def apercu() -> None:
+    with tempfile.TemporaryDirectory() as dossier:
+        png = Path(dossier) / 'og.png'
+        # Budget court : le titre a fini son entrée mais n'a pas encore changé de site.
+        subprocess.run(
+            [NAVIGATEUR, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-dark-mode',
+             '--virtual-time-budget=2500', '--window-size=1200,630', '--force-device-scale-factor=1',
+             f'--screenshot={png}', 'http://localhost:4321/'],
+            check=True, capture_output=True)
+        Image.open(png).convert('RGB').save(RACINE / 'public' / 'og.jpg', quality=86, optimize=True, progressive=True)
+    print('aperçu : public/og.jpg')
+
+
+def main() -> None:
+    if '--apercu' in sys.argv:
+        apercu()
+        return
+    captures = RACINE / 'src' / 'assets' / 'captures'
+    for site in SITES:
+        capturer(f'https://{site}.thognard.net/', captures / f'{site}.png')
+        print('capture :', site)
+
+    with tempfile.TemporaryDirectory() as dossier:
+        page = Path(dossier) / 'jeux.png'
+        capturer('https://drangohtsgames.thognard.net/fr/', page, hauteur=1700)
+        image = Image.open(page)
+        for nom, x in JAQUETTES:
+            image.crop((x * 2, 869 * 2, (x + 261) * 2, (869 + 207) * 2)).save(RACINE / 'src' / 'assets' / 'jeux' / f'{nom}.png')
+            print('jaquette :', nom)
+
+
+if __name__ == '__main__':
+    main()
