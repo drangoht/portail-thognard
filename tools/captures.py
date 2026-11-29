@@ -1,6 +1,7 @@
 """Refait les visuels du portail.
 
   py -3.13 tools/captures.py          captures des sites (src/assets/captures) et jaquettes (src/assets/jeux)
+  py -3.13 tools/captures.py apivolt  capture de ces seuls sites (sans les jaquettes)
   py -3.13 tools/captures.py --apercu image d'aperçu public/og.jpg (1200 × 630, thème sombre), à partir du site
                                       servi en local sur http://localhost:4321 (npm run build puis npm run preview)
 
@@ -17,7 +18,9 @@ from PIL import Image
 
 RACINE = Path(__file__).resolve().parent.parent
 NAVIGATEUR = os.environ.get('NAVIGATEUR', r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
-SITES = ['architectures', 'drangit', 'drangohtsgames', 'huffmanweb']
+SITES = ['apivolt', 'architectures', 'drangit', 'drangohtsgames', 'huffmanweb']
+# Page capturée quand l'accueil du site montre mal ce qu'on y fait (défaut : /).
+PAGES = {'apivolt': '/p/catapi/get-images-search'}
 # (nom du fichier, x à gauche en px CSS) ; toutes les jaquettes : y = 869, 261 × 207 px CSS.
 JAQUETTES = [('glassbloom', 165), ('snake-snack', 447), ('smily-volley', 730), ('money-survivor', 1013)]
 
@@ -49,9 +52,12 @@ def main() -> None:
         apercu()
         return
     captures = RACINE / 'src' / 'assets' / 'captures'
-    for site in SITES:
-        capturer(f'https://{site}.thognard.net/', captures / f'{site}.png')
+    seuls = [s for s in sys.argv[1:] if not s.startswith('--')]
+    for site in seuls or SITES:
+        capturer(f'https://{site}.thognard.net{PAGES.get(site, "/")}', captures / f'{site}.png')
         print('capture :', site)
+    if seuls:
+        return
 
     with tempfile.TemporaryDirectory() as dossier:
         page = Path(dossier) / 'jeux.png'

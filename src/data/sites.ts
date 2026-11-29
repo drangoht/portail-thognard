@@ -2,6 +2,7 @@
 // Les captures se refont avec tools/captures.py. Chaque texte existe en français et en anglais.
 import type { ImageMetadata } from 'astro';
 
+import apivolt from '../assets/captures/apivolt.png';
 import architectures from '../assets/captures/architectures.png';
 import drangit from '../assets/captures/drangit.png';
 import drangohtsgames from '../assets/captures/drangohtsgames.png';
@@ -38,6 +39,31 @@ export interface Site {
 }
 
 export const sites: Site[] = [
+  {
+    subdomain: 'apivolt',
+    name: { fr: 'Apivolt', en: 'Apivolt' },
+    accroche: {
+      fr: "La spec OpenAPI d'une API devient une interface qu'on utilise, retouchée en langage naturel.",
+      en: "An API's OpenAPI spec becomes an interface you actually use, tweaked in plain language.",
+    },
+    description: {
+      fr: "On importe la spec OpenAPI d'une API et on obtient aussitôt une interface : listes, fiches, formulaires. On la retouche ensuite en langage naturel, chaque retouche est versionnée. La démo, en lecture seule, montre PokeAPI et The Cat API ; l'outil complet s'installe en local.",
+      en: "Import the OpenAPI spec of an API and get an interface right away: lists, detail views, forms. Then tweak it in plain language, with every tweak versioned. The read-only demo shows PokeAPI and The Cat API; the full tool runs on your own machine. The interface is in French.",
+    },
+    points: {
+      fr: ['Une interface tirée de la spec, sans code', 'Des retouches en langage naturel', 'Open source, à installer avec npx apivolt'],
+      en: ['An interface built from the spec, no code', 'Tweaks in plain language', 'Open source, install with npx apivolt'],
+    },
+    kind: { fr: 'Outil', en: 'Tool' },
+    languages: { fr: 'Français', en: 'French' },
+    paths: { fr: '/', en: '/' },
+    hue: 205,
+    capture: apivolt,
+    extra: {
+      label: { fr: 'Code source sur GitHub', en: 'Source code on GitHub' },
+      href: 'https://github.com/drangoht/apivolt',
+    },
+  },
   {
     subdomain: 'architectures',
     name: { fr: 'Architectures en mouvement', en: 'Architectures in motion' },
